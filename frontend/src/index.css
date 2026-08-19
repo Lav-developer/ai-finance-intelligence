@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: "cv11", "ss01";
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-ink-50 text-ink-900 dark:bg-ink-950 dark:text-ink-100;
+    -webkit-font-smoothing: antialiased;
+  }
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-ink-900 rounded-xl border border-ink-100 dark:border-ink-800 shadow-card;
+  }
+  .card-padded {
+    @apply card p-5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 hover:bg-brand-700 text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-700 dark:text-ink-200;
+  }
+  .btn-secondary {
+    @apply btn bg-ink-100 hover:bg-ink-200 dark:bg-ink-800 dark:hover:bg-ink-700 text-ink-700 dark:text-ink-200;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 hover:bg-red-700 text-white;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 px-3 py-2 text-sm text-ink-900 dark:text-ink-100 focus:outline-none focus:ring-2 focus:ring-brand-500;
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-wide text-ink-500;
+  }
+  .kpi-value {
+    @apply text-2xl font-semibold tabular-nums;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .tab-link {
+    @apply px-3 py-2 rounded-lg text-sm text-ink-500 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800;
+  }
+  .tab-link-active {
+    @apply bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100 shadow-sm;
+  }
+  .tooltip {
+    @apply absolute z-10 hidden group-hover:block bg-ink-900 text-white text-xs px-2 py-1 rounded whitespace-nowrap pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .scroll-fade::-webkit-scrollbar { width: 8px; }
+  .scroll-fade::-webkit-scrollbar-thumb { @apply bg-ink-200 dark:bg-ink-700 rounded-full; }
+  .scroll-fade::-webkit-scrollbar-track { @apply bg-transparent; }
+}
