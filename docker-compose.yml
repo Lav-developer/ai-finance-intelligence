@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: afi-postgres
+    environment:
+      POSTGRES_USER: afi
+      POSTGRES_PASSWORD: afi
+      POSTGRES_DB: afi
+    volumes:
+      - afi_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U afi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: afi-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://afi:afi@postgres:5432/afi
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      JWT_EXPIRE_MINUTES: "10080"
+      CORS_ORIGINS: http://localhost:3000
+      ENVIRONMENT: production
+      LOG_LEVEL: INFO
+      SEED_DEMO_DATA: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app/static:/app/app/static
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: afi-frontend
+    depends_on:
+      - backend
+    environment:
+      VITE_API_TARGET: http://backend:8000
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  afi_pgdata:
